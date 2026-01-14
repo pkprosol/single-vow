@@ -10,8 +10,7 @@ import SwiftData
 
 enum CreateStep: Int, CaseIterable {
     case goal = 0
-    case rules = 1
-    case rewards = 2
+    case rewards = 1
 }
 
 struct CreateVowView: View {
@@ -27,7 +26,7 @@ struct CreateVowView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 // Progress indicator
-                ProgressView(value: Double(step.rawValue + 1), total: 3)
+                ProgressView(value: Double(step.rawValue + 1), total: 2)
                     .tint(.primary)
                     .padding(.horizontal)
                     .padding(.top, 8)
@@ -37,8 +36,6 @@ struct CreateVowView: View {
                     switch step {
                     case .goal:
                         GoalStepView(goal: $vow.goal)
-                    case .rules:
-                        RulesStepView(rules: $vow.rules, recovery: $vow.recoveryPlan)
                     case .rewards:
                         RewardsStepView(vow: vow, modelContext: modelContext)
                     }
@@ -86,7 +83,6 @@ struct CreateVowView: View {
     private var stepTitle: String {
         switch step {
         case .goal: return "Your Goal"
-        case .rules: return "Rules & Recovery"
         case .rewards: return "Rewards"
         }
     }
