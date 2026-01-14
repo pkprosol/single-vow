@@ -27,7 +27,7 @@ final class IntervalReward {
     var claimed: Bool
     var claimedAt: Date?
 
-    @Relationship(inverse: \Vow.rewards) var vow: Vow?
+    var vow: Vow?
 
     init(intervalSeconds: Int, rewardText: String) {
         self.id = UUID()
